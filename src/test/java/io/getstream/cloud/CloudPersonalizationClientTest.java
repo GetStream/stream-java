@@ -47,7 +47,9 @@ public class CloudPersonalizationClientTest {
             .join();
   }
 
+  // personalization.stream-io-api.com is a CNAME with no address
   @Test
+  @Ignore
   public void post() throws Exception {
     PersonalizationClient client = Client.builder(apiKey, secret).build().personalization();
 

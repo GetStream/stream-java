@@ -112,7 +112,7 @@ public class ImageStorageClientTest {
 
     URL image =
         new URL(
-            "https://stream-cloud-uploads.imgix.net/images/16794/d9b5be8c-1e50-472e-9fc8-5aa0257f33d5.test.jpg?s=f46268b5bc2783c6c675d161a3ee1dd0");
+            "https://stream-cloud-uploads.imgix.net/1736947/images/27794655-c31f-46b2-858a-d90ab382ba51.ci-fixture.jpg?s=0ede4a82a747501270a6e83e88115ce1");
     URL result = client.process(image, new Resize(32, 32, Resize.Type.SCALE)).join();
   }
 
@@ -122,7 +122,7 @@ public class ImageStorageClientTest {
 
     URL image =
         new URL(
-            "https://stream-cloud-uploads.imgix.net/images/16794/d9b5be8c-1e50-472e-9fc8-5aa0257f33d5.test.jpg?s=f46268b5bc2783c6c675d161a3ee1dd0");
+            "https://stream-cloud-uploads.imgix.net/1736947/images/27794655-c31f-46b2-858a-d90ab382ba51.ci-fixture.jpg?s=0ede4a82a747501270a6e83e88115ce1");
     URL result = client.process(image, new Crop(32, 32, Crop.Type.TOP, Crop.Type.LEFT)).join();
   }
 }
