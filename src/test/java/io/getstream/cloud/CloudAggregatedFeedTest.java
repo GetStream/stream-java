@@ -13,7 +13,6 @@ import io.getstream.core.options.EnrichmentFlags;
 import io.getstream.core.utils.Enrichment;
 import java.net.MalformedURLException;
 import java.util.List;
-import java8.util.concurrent.CompletionException;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -120,7 +119,7 @@ public class CloudAggregatedFeedTest {
     List<? extends Group<Match>> result = feed.getCustomActivities(Match.class).join();
   }
 
-  @Test(expected = CompletionException.class)
+  @Test
   public void invalidFeedType() throws Exception {
     List<? extends Group<Activity>>[] result = new List[1];
     CloudClient client = CloudClient.builder(apiKey, token, userID).build();
