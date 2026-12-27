@@ -1,6 +1,7 @@
 package io.getstream.core.utils;
 
 import static com.google.common.base.MoreObjects.firstNonNull;
+import static com.google.common.base.Preconditions.checkArgument;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTCreator;
@@ -138,6 +139,8 @@ public final class Auth {
   }
 
   public static Token buildFrontendToken(String secret, String userID, Date expiresAt) {
+    // A token whose user_id is missing or empty is not a user token.
+    checkArgument(userID != null && !userID.isEmpty(), "User ID can't be null or empty");
     final Algorithm algorithm = Algorithm.HMAC256(secret);
     JWTCreator.Builder builder = JWT.create().withClaim("user_id", userID);
     if (expiresAt != null) {
